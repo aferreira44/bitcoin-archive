@@ -1,0 +1,7 @@
+dist/
+node_modules/
+sources/
+screenshots/
+artifacts/
+package-lock.json
+src/routeTree.gen.ts
