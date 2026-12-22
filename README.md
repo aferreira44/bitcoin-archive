@@ -2,6 +2,7 @@
 
 ![The Bitcoin Archive timeline](docs/screenshots/timeline.png)
 
+[![CI](https://github.com/aferreira44/bitcoin-archive/actions/workflows/ci.yml/badge.svg)](https://github.com/aferreira44/bitcoin-archive/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-5FA04E?logo=nodedotjs&logoColor=white)
 
@@ -34,13 +35,42 @@ npm run typecheck    # strict TypeScript, no emit
 npm run lint         # ESLint, zero errors or warnings
 npm run format:check # Prettier formatting check
 npm test             # archive data invariants
-npm run build        # client and server bundles in dist/
+npm run build        # prerenders all routes and writes static files to dist/client
+npm run test:e2e     # builds and runs Playwright smoke tests (desktop + mobile)
 npm run preview      # serves the production build at http://127.0.0.1:8081
 ```
 
-The test suite runs against the real datasets and fails if an ID is duplicated, a release,
-person, BIP, removal or glossary reference does not resolve, a date is invalid or out of order,
-a citation fails the local source audit, or a bookmark is malformed.
+`npm test` runs against the real datasets and fails if an ID is duplicated, a release, person,
+BIP, removal or glossary reference does not resolve, a date is invalid or out of order, a citation
+fails the local source audit, or a bookmark is malformed. `npm run test:e2e` checks all seven pages
+in Chromium at 1440×900 and 390×844 for titles, headings, console errors and horizontal overflow.
+
+## Deployment
+
+The site is fully static. `npm run build` uses TanStack Start prerendering for all seven routes and
+writes the deployable site to `dist/client`; the server bundle in `dist/server` is not required.
+
+Vercel is configured in `vercel.json`:
+
+- install command: `npm ci`
+- build command: `npm run build`
+- output directory: `dist/client`
+- clean URLs for routes such as `/people` and `/bookmarks`
+
+No environment variables, secrets or server runtime are needed. Import the GitHub repository in
+Vercel, or link the project and run `vercel --prod` from the repository root.
+
+For the GitHub repository card, upload `docs/github-social-preview.jpg` (1280×640) under
+**Settings → Social preview**. `public/og.jpg` remains the 1200×630 Open Graph image served by the
+site.
+
+## Tests and CI
+
+- `.github/workflows/ci.yml` runs on pushes to `main` and pull requests: install, typecheck, lint,
+  formatting check, data-invariant tests, static build, and Playwright smoke tests on Node 22.
+- `.github/workflows/link-check.yml` runs weekly and on demand. It exports every external URL from
+  the data files and checks them with lychee; it never runs on pull requests.
+- `.github/dependabot.yml` keeps npm packages and GitHub Actions up to date.
 
 ## Pages
 
@@ -91,7 +121,8 @@ cross-reference instead of storing duplicate lists:
 
 Intentional non-goals: this is not the official Bitcoin Core site, it does not distribute binaries
 or source archives, and it does not claim to check external links for liveness. The `/sources` audit
-is deterministic and local; a dead-link check would be a separate, scheduled job.
+is deterministic and local; the scheduled link-check workflow in `.github/workflows/link-check.yml`
+is separate and never blocks pull requests.
 
 ## Project structure
 
@@ -132,10 +163,24 @@ src/
   styles.css             # Tailwind v4 theme and design tokens
 docs/
   origin-2008-2009.md    # full investigation of the pre-git archives
+  github-social-preview.jpg # 1280×640 GitHub social preview asset
   screenshots/           # screenshots used in this README
+scripts/
+  export-external-links.ts # collects every external URL for the link checker
+tests/e2e/
+  smoke.spec.ts          # desktop and mobile Playwright smoke tests
 public/
   favicon.svg
-  og.jpg                 # 1200×630 social preview card
+  og.jpg                 # 1200×630 Open Graph card
+.github/
+  workflows/ci.yml       # typecheck, lint, format, tests, build, Playwright
+  workflows/link-check.yml # scheduled external link audit
+  ISSUE_TEMPLATE/data-correction.yml
+  dependabot.yml
+CONTRIBUTING.md
+SECURITY.md
+playwright.config.ts
+vercel.json              # static Vercel deployment configuration
 DESIGN.md                # visual system specification
 ```
 
@@ -168,6 +213,12 @@ The full investigation, with hashes, file counts and primary sources, is in
 - [SVN r1 on SourceForge](https://sourceforge.net/p/bitcoin/code/1/tree/)
 - [Root commit on GitHub](https://github.com/bitcoin/bitcoin/commit/4405b78d6059e536c36974088a8ed4d9f0f29898)
 - [bitcoin/bips — BIP texts and headers](https://github.com/bitcoin/bips)
+
+## Contributing
+
+Corrections with sources are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the data model,
+source requirements and local checks. For security issues, follow [SECURITY.md](SECURITY.md) rather
+than opening a public issue.
 
 ## License and provenance
 

@@ -4,6 +4,7 @@ dist/
 .output/
 .nitro/
 .tanstack/
+.vercel/
 coverage/
 playwright-report/
 test-results/

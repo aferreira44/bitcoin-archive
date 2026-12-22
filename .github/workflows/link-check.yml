@@ -1,0 +1,35 @@
+name: Link check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export archive links
+        run: node --import tsx scripts/export-external-links.ts > "$RUNNER_TEMP/archive-links.md"
+
+      - name: Check links with lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,429 --max-retries 2 --timeout 20 README.md CONTRIBUTING.md SECURITY.md DESIGN.md docs/origin-2008-2009.md "$RUNNER_TEMP/archive-links.md"
+          fail: true

@@ -15,5 +15,37 @@ export default defineConfig({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
-  plugins: [tailwindcss(), tanstackStart(), viteReact()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            { name: "ui", test: /node_modules[\\/](lucide-react|@radix-ui)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
+  plugins: [
+    tailwindcss(),
+    tanstackStart({
+      pages: [
+        { path: "/" },
+        { path: "/people" },
+        { path: "/bips" },
+        { path: "/glossary" },
+        { path: "/compare" },
+        { path: "/sources" },
+        { path: "/bookmarks" },
+      ],
+      prerender: {
+        enabled: true,
+        autoStaticPathsDiscovery: false,
+        crawlLinks: false,
+        failOnError: true,
+      },
+    }),
+    viteReact(),
+  ],
 });

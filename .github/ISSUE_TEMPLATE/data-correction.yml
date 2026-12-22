@@ -1,0 +1,45 @@
+name: Data correction
+description: Report an incorrect, missing or unsupported claim in the archive.
+title: "Data correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the archive accurate. Please include verifiable sources for every
+        factual change. Screenshots or secondary summaries are not enough on their own.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Route or data ID, for example release 0.8.0, event pizza-day, person ava-chow or BIP 174.
+      placeholder: /#tl-release-0.8.0
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current claim
+      description: Quote the current text or describe the field that is wrong or incomplete.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: What should the archive say instead?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Link primary sources such as release notes, BIP text, mailing-list posts, commits or blockchain data.
+      placeholder: |
+        https://...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context
+      description: Anything else that helps verify or apply the correction.
