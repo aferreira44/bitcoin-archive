@@ -775,7 +775,7 @@ export const EVENTS: HistoryEvent[] = [
       { label: "Bitcoin Wiki — SegWit2x", url: "https://en.bitcoin.it/wiki/SegWit2x" },
       {
         label: "bitcoin-segwit2x list — cancellation announcement",
-        url: "https://web.archive.org/web/2017/https://lists.linuxfoundation.org/pipermail/bitcoin-segwit2x/2017-November/000685.html",
+        url: "https://web.archive.org/web/20180101035750/https://lists.linuxfoundation.org/pipermail/bitcoin-segwit2x/2017-November/000685.html",
       },
     ],
   },
