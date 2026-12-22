@@ -107,8 +107,11 @@ function BipsPage() {
   useEffect(() => {
     if (pendingTarget === null) return;
     const number = pendingTarget;
-    requestAnimationFrame(() => scrollToBip(number));
-    setPendingTarget(null);
+    const frame = requestAnimationFrame(() => {
+      scrollToBip(number);
+      setPendingTarget(null);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pendingTarget]);
 
   const tokens = useMemo(() => normalize(query).split(/\s+/).filter(Boolean), [query]);

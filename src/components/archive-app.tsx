@@ -211,11 +211,14 @@ export function ArchiveApp() {
   useEffect(() => {
     if (!pendingReveal) return;
     const target = document.getElementById(`tl-${pendingReveal.kind}-${pendingReveal.id}`);
-    if (target) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
-    }
-    setPendingReveal(null);
+    const frame = requestAnimationFrame(() => {
+      if (target) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      }
+      setPendingReveal(null);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pendingReveal]);
 
   /** Links from the people index carry `#tl-event-…` or `#tl-release-…`: open and highlight the entry. */

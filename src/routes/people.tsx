@@ -116,7 +116,7 @@ function PeoplePage() {
   useEffect(() => {
     function readHash() {
       const raw = window.location.hash.replace(/^#/, "");
-      let id = raw;
+      let id: string;
       try {
         id = decodeURIComponent(raw);
       } catch {
@@ -139,13 +139,14 @@ function PeoplePage() {
   useEffect(() => {
     if (!pendingTarget) return;
     const target = document.getElementById(pendingTarget);
-    if (target) {
-      const reduce = prefersReducedMotion();
-      requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
+      if (target) {
+        const reduce = prefersReducedMotion();
         target.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-      });
-    }
-    setPendingTarget(null);
+      }
+      setPendingTarget(null);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pendingTarget]);
 
   const tokens = useMemo(() => normalize(query).split(/\s+/).filter(Boolean), [query]);
