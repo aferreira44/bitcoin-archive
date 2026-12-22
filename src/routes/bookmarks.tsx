@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight, Bookmark as BookmarkIcon } from "lucide-react";
 import {
   BOOKMARKS,
@@ -21,15 +22,12 @@ import {
 } from "@/components/archive-ui";
 
 export const Route = createFileRoute("/bookmarks")({
-  head: () => ({
-    meta: [
-      { title: "Bookmarks — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `A curated shelf of ${BOOKMARKS.length} useful and well-known tools and websites for Bitcoiners, from explorers and nodes to wallets, Lightning, learning, privacy, developers, mining and data.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Bookmarks — The Bitcoin Archive",
+      description: `A curated shelf of ${BOOKMARKS.length} useful and well-known tools and websites for Bitcoiners, from explorers and nodes to wallets, Lightning, learning, privacy, developers, mining and data.`,
+      path: "/bookmarks",
+    }),
   component: BookmarksPage,
 });
 

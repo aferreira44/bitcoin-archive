@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import { BIP_LAYERS, type BipLayer } from "@/data/bips";
 import { formatDate, yearOf } from "@/data/releases";
@@ -22,15 +23,12 @@ import {
 } from "@/components/archive-ui";
 
 export const Route = createFileRoute("/bips")({
-  head: () => ({
-    meta: [
-      { title: "BIPs — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `${BIP_ENTRIES.length} Bitcoin Improvement Proposals cited in the archive: authors, layer, entry release and the dates that mention them.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "BIPs — The Bitcoin Archive",
+      description: `${BIP_ENTRIES.length} Bitcoin Improvement Proposals cited in the archive: authors, layer, entry release and the dates that mention them.`,
+      path: "/bips",
+    }),
   component: BipsPage,
 });
 

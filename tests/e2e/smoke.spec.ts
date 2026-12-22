@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+const SITE_URL = "https://bitcoin-archive.vercel.app";
+
 const ROUTES = [
   { path: "/", title: "The Bitcoin Archive", heading: "Seventeen years of a single program." },
   {
@@ -48,6 +50,14 @@ for (const route of ROUTES) {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator("h1")).toContainText(route.heading);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `${SITE_URL}${route.path}`,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      `${SITE_URL}${route.path}`,
+    );
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -64,7 +74,14 @@ test("root metadata points at the local social card", async ({ page }) => {
     "content",
     "The Bitcoin Archive",
   );
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "/og.jpg");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    `${SITE_URL}/og.jpg`,
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    `${SITE_URL}/og.jpg`,
+  );
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",
     "summary_large_image",

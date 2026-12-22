@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import type { HistoryEvent } from "@/data/events";
 import {
@@ -31,15 +32,12 @@ import {
 } from "@/components/archive-ui";
 
 export const Route = createFileRoute("/people")({
-  head: () => ({
-    meta: [
-      { title: "People — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `The people who made, explained and shaped Bitcoin: ${PEOPLE.length} people and pseudonyms linked to the archive’s dates, releases and BIPs, with sources.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "People — The Bitcoin Archive",
+      description: `The people who made, explained and shaped Bitcoin: ${PEOPLE.length} people and pseudonyms linked to the archive’s dates, releases and BIPs, with sources.`,
+      path: "/people",
+    }),
   component: PeoplePage,
 });
 

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight } from "lucide-react";
 import {
   GLOSSARY,
@@ -23,15 +24,12 @@ import {
 } from "@/components/archive-ui";
 
 export const Route = createFileRoute("/glossary")({
-  head: () => ({
-    meta: [
-      { title: "Glossary — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `Plain-English definitions for the protocol terms used across the archive: ${GLOSSARY.length} entries on consensus, transactions, network, policy, Lightning and ordinals.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Glossary — The Bitcoin Archive",
+      description: `Plain-English definitions for the protocol terms used across the archive: ${GLOSSARY.length} entries on consensus, transactions, network, policy, Lightning and ordinals.`,
+      path: "/glossary",
+    }),
   component: GlossaryPage,
 });
 

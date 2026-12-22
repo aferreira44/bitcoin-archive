@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowLeftRight, ArrowUpRight, Check, Copy } from "lucide-react";
 import { RELEASES, formatDate, yearOf } from "@/data/releases";
 import { CAPABILITIES, CAPABILITY_GROUPS, capabilityGroup } from "@/data/capabilities";
@@ -20,15 +21,12 @@ export const Route = createFileRoute("/compare")({
     a: typeof search.a === "string" ? search.a : undefined,
     b: typeof search.b === "string" ? search.b : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Compare releases — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `Compare any two Bitcoin Core releases side by side: ${CAPABILITIES.length} central capabilities, BIPs entering and removals between them.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Compare releases — The Bitcoin Archive",
+      description: `Compare any two Bitcoin Core releases side by side: ${CAPABILITIES.length} central capabilities, BIPs entering and removals between them.`,
+      path: "/compare",
+    }),
   component: ComparePage,
 });
 

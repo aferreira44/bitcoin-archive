@@ -6,6 +6,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-5FA04E?logo=nodedotjs&logoColor=white)
 
+**Live site:** [bitcoin-archive.vercel.app](https://bitcoin-archive.vercel.app)
+
 **From Satoshi to Core** — a sourced, read-only archive of Bitcoin client history, from the
 pre-git code archives and Satoshi's 0.1 client in 2009 to Bitcoin Core 32.1.
 
@@ -47,8 +49,9 @@ in Chromium at 1440×900 and 390×844 for titles, headings, console errors and h
 
 ## Deployment
 
-The site is fully static. `npm run build` uses TanStack Start prerendering for all seven routes and
-writes the deployable site to `dist/client`; the server bundle in `dist/server` is not required.
+The site is live at [bitcoin-archive.vercel.app](https://bitcoin-archive.vercel.app) and is fully
+static. `npm run build` uses TanStack Start prerendering for all seven routes and writes the
+deployable site to `dist/client`; the server bundle in `dist/server` is not required.
 
 Vercel is configured in `vercel.json`:
 
@@ -57,8 +60,8 @@ Vercel is configured in `vercel.json`:
 - output directory: `dist/client`
 - clean URLs for routes such as `/people` and `/bookmarks`
 
-No environment variables, secrets or server runtime are needed. Import the GitHub repository in
-Vercel, or link the project and run `vercel --prod` from the repository root.
+No environment variables, secrets or server runtime are needed. To deploy manually, link the
+project and run `vercel --prod` from the repository root.
 
 For the GitHub repository card, upload `docs/github-social-preview.jpg` (1280×640) under
 **Settings → Social preview**. `public/og.jpg` remains the 1200×630 Open Graph image served by the

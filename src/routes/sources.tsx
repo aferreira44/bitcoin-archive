@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
 import { ArrowUpRight, Check } from "lucide-react";
 import {
   ENTRIES_WITHOUT_SOURCES,
@@ -26,15 +27,12 @@ import {
 } from "@/components/archive-ui";
 
 export const Route = createFileRoute("/sources")({
-  head: () => ({
-    meta: [
-      { title: "Sources — The Bitcoin Archive" },
-      {
-        name: "description",
-        content: `Every source cited in the archive: ${SOURCE_CITATION_COUNT} citations grouped into ${UNIQUE_SOURCE_COUNT} unique URLs, repeated links and a local audit of entries without sources.`,
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Sources — The Bitcoin Archive",
+      description: `Every source cited in the archive: ${SOURCE_CITATION_COUNT} citations grouped into ${UNIQUE_SOURCE_COUNT} unique URLs, repeated links and a local audit of entries without sources.`,
+      path: "/sources",
+    }),
   component: SourcesPage,
 });
 
