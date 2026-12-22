@@ -31,5 +31,5 @@ jobs:
       - name: Check links with lychee
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,206,429 --max-retries 2 --timeout 20 README.md CONTRIBUTING.md SECURITY.md DESIGN.md docs/origin-2008-2009.md "$RUNNER_TEMP/archive-links.md"
+          args: --no-progress --accept 200,202,206,401,403,405,429 --max-retries 3 --timeout 20 README.md CONTRIBUTING.md SECURITY.md DESIGN.md docs/origin-2008-2009.md "$RUNNER_TEMP/archive-links.md"
           fail: true

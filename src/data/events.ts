@@ -169,7 +169,7 @@ export const EVENTS: HistoryEvent[] = [
       },
       {
         label: "An Atlas of Money — New Liberty Standard",
-        url: "https://atlasofmoney.org/entry/sl-bitcoin-s-first-exchange-rate-new-liberti",
+        url: "https://atlasofmoney.org/entry/sl-bitcoin-s-first-exchange-rate-new-libert",
       },
       { label: "Wikipedia — History of bitcoin", url: wiki("History_of_bitcoin") },
     ],
@@ -564,8 +564,8 @@ export const EVENTS: HistoryEvent[] = [
     sources: [
       { label: "Wikipedia — List of bitcoin forks", url: wiki("List_of_bitcoin_forks") },
       {
-        label: "Bitcoin XT v0.11A on GitHub",
-        url: "https://github.com/bitcoinxt/bitcoinxt/releases/tag/v0.11A",
+        label: "Bitcoin XT v0.11A release (archived)",
+        url: "https://web.archive.org/web/20150816013533/https://github.com/bitcoinxt/bitcoinxt/releases/tag/v0.11A",
       },
       {
         label: "BIP 101 — Increase maximum block size",

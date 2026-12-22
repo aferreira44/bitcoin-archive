@@ -282,7 +282,7 @@ export const PEOPLE: Person[] = [
       },
       {
         label: "An Atlas of Money — New Liberty Standard",
-        url: "https://atlasofmoney.org/entry/sl-bitcoin-s-first-exchange-rate-new-liberti",
+        url: "https://atlasofmoney.org/entry/sl-bitcoin-s-first-exchange-rate-new-libert",
       },
     ],
   },
@@ -1108,7 +1108,7 @@ export const PEOPLE: Person[] = [
       { label: "Handle", value: "MarcoFalke" },
     ],
     sources: [
-      { label: "GitHub — MarcoFalke", url: "https://github.com/MarcoFalke" },
+      { label: "GitHub — maflcko (MarcoFalke)", url: "https://github.com/maflcko" },
       { label: "GitHub — bitcoin/bitcoin", url: "https://github.com/bitcoin/bitcoin" },
     ],
   },
