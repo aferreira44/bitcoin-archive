@@ -32,7 +32,7 @@ A few rules keep the derived indices honest:
 
 ## Local checks
 
-Prerequisites: Node.js 22 or newer and npm.
+Prerequisites: Node.js 26 LTS or newer and npm.
 
 ```sh
 npm ci

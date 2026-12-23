@@ -116,8 +116,11 @@ function GlossaryPage() {
   useEffect(() => {
     if (!pendingTarget) return;
     const id = pendingTarget;
-    requestAnimationFrame(() => scrollToId(id));
-    setPendingTarget(null);
+    const frame = requestAnimationFrame(() => {
+      scrollToId(id);
+      setPendingTarget(null);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [pendingTarget]);
 
   const tokens = useMemo(() => normalize(query).split(/\s+/).filter(Boolean), [query]);

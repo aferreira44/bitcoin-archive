@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
@@ -97,10 +97,6 @@ function SourcesPage() {
 
   const tokens = useMemo(() => normalize(query).split(/\s+/).filter(Boolean), [query]);
 
-  useEffect(() => {
-    setLimit(PAGE_SIZE);
-  }, [query, filter]);
-
   const matchesQuery = useMemo(
     () =>
       tokens.length === 0
@@ -126,9 +122,20 @@ function SourcesPage() {
   const shown = visible.slice(0, limit);
   const filtersActive = query.trim().length > 0 || filter !== "all";
 
+  function updateQuery(value: string) {
+    setQuery(value);
+    setLimit(PAGE_SIZE);
+  }
+
+  function updateFilter(value: SourceFilter) {
+    setFilter(value);
+    setLimit(PAGE_SIZE);
+  }
+
   function clearFilters() {
     setQuery("");
     setFilter("all");
+    setLimit(PAGE_SIZE);
   }
 
   return (
@@ -138,7 +145,7 @@ function SourcesPage() {
         search={
           <SearchField
             value={query}
-            onChange={setQuery}
+            onChange={updateQuery}
             placeholder="Search: github, wikipedia, BIP 141…"
             label="Search for a URL, a host, a label or an entry"
           />
@@ -323,19 +330,22 @@ function SourcesPage() {
               </h2>
             </div>
             <div className="flex flex-wrap gap-plate" role="group" aria-label="Filter sources">
-              <FilterChip active={filter === "all"} onClick={() => setFilter("all")}>
+              <FilterChip active={filter === "all"} onClick={() => updateFilter("all")}>
                 All
                 <span className="tabular-nums opacity-70">{counts.all}</span>
               </FilterChip>
-              <FilterChip active={filter === "repeated"} onClick={() => setFilter("repeated")}>
+              <FilterChip active={filter === "repeated"} onClick={() => updateFilter("repeated")}>
                 Cited more than once
                 <span className="tabular-nums opacity-70">{counts.repeated}</span>
               </FilterChip>
-              <FilterChip active={filter === "equivalent"} onClick={() => setFilter("equivalent")}>
+              <FilterChip
+                active={filter === "equivalent"}
+                onClick={() => updateFilter("equivalent")}
+              >
                 Equivalent forms
                 <span className="tabular-nums opacity-70">{counts.equivalent}</span>
               </FilterChip>
-              <FilterChip active={filter === "single"} onClick={() => setFilter("single")}>
+              <FilterChip active={filter === "single"} onClick={() => updateFilter("single")}>
                 Cited once
                 <span className="tabular-nums opacity-70">{counts.single}</span>
               </FilterChip>
