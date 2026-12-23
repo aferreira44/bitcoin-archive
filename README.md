@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/aferreira44/bitcoin-archive/actions/workflows/ci.yml/badge.svg)](https://github.com/aferreira44/bitcoin-archive/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Node](https://img.shields.io/badge/node-%3E%3D22-5FA04E?logo=nodedotjs&logoColor=white)
+![Node](https://img.shields.io/badge/node-%3E%3D26-5FA04E?logo=nodedotjs&logoColor=white)
 
 **Live site:** [bitcoin-archive.vercel.app](https://bitcoin-archive.vercel.app)
 
@@ -23,7 +23,7 @@ configuration.
 
 ## Quickstart
 
-Prerequisites: **Node.js 22 or newer** and npm.
+Prerequisites: **Node.js 26 LTS or newer** and npm.
 
 ```sh
 npm ci
@@ -70,7 +70,7 @@ site.
 ## Tests and CI
 
 - `.github/workflows/ci.yml` runs on pushes to `main` and pull requests: install, typecheck, lint,
-  formatting check, data-invariant tests, static build, and Playwright smoke tests on Node 22.
+  formatting check, data-invariant tests, static build, and Playwright smoke tests on Node 26 LTS.
 - `.github/workflows/link-check.yml` runs weekly and on demand. It exports every external URL from
   the data files and checks them with lychee; it never runs on pull requests.
 - `.github/dependabot.yml` keeps npm packages and GitHub Actions up to date.
