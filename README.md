@@ -36,6 +36,7 @@ Run the same checks used before publishing:
 npm run typecheck    # strict TypeScript, no emit
 npm run lint         # ESLint, zero errors or warnings
 npm run format:check # Prettier formatting check
+npm audit --audit-level=high # dependency audit
 npm test             # archive data invariants
 npm run build        # prerenders all routes and writes static files to dist/client
 npm run test:e2e     # builds and runs Playwright smoke tests (desktop + mobile)
@@ -69,8 +70,9 @@ site.
 
 ## Tests and CI
 
-- `.github/workflows/ci.yml` runs on pushes to `main` and pull requests: install, typecheck, lint,
-  formatting check, data-invariant tests, static build, and Playwright smoke tests on Node 26 LTS.
+- `.github/workflows/ci.yml` runs on pushes to `main` and pull requests: install, dependency audit,
+  typecheck, lint, formatting check, data-invariant tests, static build, and Playwright smoke tests
+  on Node 26 LTS.
 - `.github/workflows/link-check.yml` runs weekly and on demand. It exports every external URL from
   the data files and checks them with lychee; it never runs on pull requests.
 - `.github/dependabot.yml` keeps npm packages and GitHub Actions up to date.
