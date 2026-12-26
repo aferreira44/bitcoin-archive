@@ -5,28 +5,30 @@
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
 
-  /* Surface hierarchy — obsidian plates */
-  --color-surface: #131313;
-  --color-surface-container-lowest: #0b0b0b;
-  --color-surface-container-low: #1a1a1a;
-  --color-surface-container: #202020;
-  --color-surface-container-high: #272727;
-  --color-surface-container-highest: #303030;
+  /* Surface hierarchy — neutral graphite plates */
+  --color-surface: #0f1115;
+  --color-surface-container-lowest: #0a0c10;
+  --color-surface-container-low: #161920;
+  --color-surface-container: #1a1d24;
+  --color-surface-container-high: #1c2029;
+  --color-surface-container-highest: #242a35;
+  --color-surface-active: #202530;
+  --color-line: #242933;
 
   /* Content */
-  --color-on-surface: #ebe7df;
-  --color-on-surface-variant: #a8a298;
-  --color-outline-variant: #8f887c;
-  --color-inverse-surface: #ece6dc;
-  --color-inverse-on-surface: #1b1916;
+  --color-on-surface: #eceef2;
+  --color-on-surface-variant: #a4acba;
+  --color-outline-variant: #8a93a3;
+  --color-inverse-surface: #e8ebef;
+  --color-inverse-on-surface: #12151b;
 
-  /* Functional signals */
-  --color-primary: #ffb874;
+  /* Functional signals — Bitcoin Orange, dark ink for WCAG contrast on fills */
+  --color-primary: #f7931a;
   --color-primary-container: #f7931a;
-  --color-on-primary-fixed: #1c1206;
-  --color-surface-tint: #ffb874;
+  --color-on-primary-fixed: #0f1115;
+  --color-surface-tint: #f7931a;
   --color-tertiary: #00e639;
-  --color-on-tertiary: #04140a;
+  --color-on-tertiary: #0f1115;
 
   /* Type scale & tracking */
   --text-label: 0.6875rem;
@@ -131,12 +133,9 @@
   }
 
   .btn-primary {
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-primary-container) 100%
-    );
+    background: var(--color-primary-container);
     color: var(--color-on-primary-fixed);
+    font-weight: 600;
     transition:
       box-shadow 180ms ease,
       filter 180ms ease;
@@ -200,6 +199,84 @@
     color: var(--color-inverse-on-surface);
     border-left: 1px solid var(--color-primary-container);
   }
+
+  /* Dark, ultra-thin scrollbars for the detail panel body and horizontal pill strips */
+  .detail-scroll {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #2e3644 transparent;
+  }
+
+  .detail-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .detail-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .detail-scroll::-webkit-scrollbar-thumb {
+    background: #2e3644;
+    border-radius: 9999px;
+  }
+
+  .detail-scroll::-webkit-scrollbar-thumb:hover {
+    background: #3d4759;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sheet-panel {
+    animation: archive-sheet-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sheet-backdrop {
+    animation: archive-fade 180ms ease-out;
+  }
+
+  /* Timeline sticky geometry — offsets follow the measured sticky header + filter bar */
+  .timeline-panel-sticky {
+    top: calc(var(--site-header-h, 0px) + var(--timeline-filters-h, 0px) + 1rem);
+    max-height: calc(100dvh - var(--site-header-h, 0px) - var(--timeline-filters-h, 0px) - 2rem);
+  }
+
+  .timeline-year-sticky {
+    top: calc(var(--site-header-h, 0px) + var(--timeline-filters-h, 0px) + 0.75rem);
+  }
+
+  .timeline-anchor {
+    scroll-margin-top: calc(var(--site-header-h, 0px) + var(--timeline-filters-h, 0px) + 1.5rem);
+  }
+
+  .timeline-era-anchor {
+    scroll-margin-top: calc(var(--site-header-h, 0px) + var(--timeline-filters-h, 0px) + 1.25rem);
+  }
+}
+
+@keyframes archive-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes archive-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,7 +284,10 @@
   .btn-primary,
   .btn-secondary,
   .input-well,
-  .plate {
+  .plate,
+  .sheet-panel,
+  .sheet-backdrop {
     transition: none !important;
+    animation: none !important;
   }
 }
