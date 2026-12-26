@@ -21,6 +21,27 @@ export function SiteHeader({ kicker, search }: { kicker: string; search?: ReactN
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const current = pathname.replace(/\/+$/, "") || "/";
   const navRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  /** Publish the sticky header height so in-page sticky bars can sit directly below it. */
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.setProperty(
+        "--site-header-h",
+        `${Math.round(header.getBoundingClientRect().height)}px`,
+      );
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--site-header-h");
+    };
+  }, []);
 
   /** On narrow screens the nav is a single scrollable row: centre the active tab. */
   useEffect(() => {
@@ -34,7 +55,7 @@ export function SiteHeader({ kicker, search }: { kicker: string; search?: ReactN
   }, [current]);
 
   return (
-    <header className="frosted sticky top-0 z-30">
+    <header ref={headerRef} className="frosted sticky top-0 z-30 border-b border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
@@ -49,7 +70,11 @@ export function SiteHeader({ kicker, search }: { kicker: string; search?: ReactN
           </div>
           {search}
         </div>
-        <nav aria-label="Archive sections" ref={navRef} className="-mx-1 overflow-x-auto">
+        <nav
+          aria-label="Archive sections"
+          ref={navRef}
+          className="no-scrollbar -mx-1 overflow-x-auto"
+        >
           <ul className="flex min-w-max items-center gap-0.5 px-1">
             {NAV_ITEMS.map((item) => {
               const active = item.href === current;

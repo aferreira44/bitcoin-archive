@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: absoluteUrl("/og.jpg") },
-      { name: "theme-color", content: "#131313" },
+      { name: "theme-color", content: "#0F1115" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

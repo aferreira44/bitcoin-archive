@@ -377,7 +377,7 @@ function ComparePage() {
             </div>
           ) : (
             <>
-              <div className="mt-6 hidden overflow-x-auto md:block">
+              <div className="no-scrollbar mt-6 hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[980px] border-separate border-spacing-x-1 border-spacing-y-2 text-left">
                   <thead>
                     <tr className="font-mono text-label tracking-blueprint text-on-surface-variant uppercase">
