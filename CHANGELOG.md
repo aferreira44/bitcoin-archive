@@ -3,7 +3,7 @@
 Notable changes to The Bitcoin Archive. Releases follow semantic versioning and are tagged on
 GitHub.
 
-## [Unreleased]
+## [0.2.1] - 2026-12-27
 
 ### Added
 
@@ -12,6 +12,8 @@ GitHub.
 
 ### Changed
 
+- Redesigned `docs/github-social-preview.jpg` (1280×640) and `public/og.jpg` (1200×630) in the
+  site's graphite and blueprint-grid style.
 - Refreshed `docs/screenshots/timeline.png` after the v0.2.0 timeline refinement.
 - Rewrote the `DESIGN.md` overview as a factual specification instead of a manifesto.
 
