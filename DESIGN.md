@@ -1,12 +1,14 @@
 # Design System Specification: Engineering-First Bitcoin Education
 
-## 1. Overview & Creative North Star
+## 1. Overview
 
-**Creative North Star: The Sovereign Protocol**
+The interface follows an engineering-blueprint style: hard 0px edges, high-contrast monochromatic
+surfaces, monospace labels and grid textures. It avoids neon gradients, 3D assets and decorative
+imagery.
 
-This design system is a visual manifesto for the technical architecture of Bitcoin. It rejects the "crypto-bro" aesthetic of neon gradients and flashy 3D assets in favor of **Organic Brutalism**—a style that feels like a high-end Integrated Development Environment (IDE) merged with a professional engineering blueprint.
-
-The system is defined by its mathematical rigor: hard 0px edges, high-contrast monochromatic foundations, and "Bitcoin Orange" used strictly as a functional signal, not a decorative flourish. We move beyond standard layouts by treating the screen as a terminal interface, utilizing intentional asymmetry and grid-based textures to evoke the feeling of interacting directly with a protocol's infrastructure.
+"Bitcoin Orange" is a functional signal, not decoration. It marks interactive elements, primary
+actions and status indicators. Structure comes from tonal surface shifts and spacing rather than
+borders or shadows. The screen should read like a terminal for protocol data, not a marketing page.
 
 ---
 

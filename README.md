@@ -46,7 +46,8 @@ npm run preview      # serves the production build at http://127.0.0.1:8081
 `npm test` runs against the real datasets and fails if an ID is duplicated, a release, person,
 BIP, removal or glossary reference does not resolve, a date is invalid or out of order, a citation
 fails the local source audit, or a bookmark is malformed. `npm run test:e2e` checks all seven pages
-in Chromium at 1440×900 and 390×844 for titles, headings, console errors and horizontal overflow.
+in Chromium at 1440×900 and 390×844 for titles, headings, console errors and horizontal overflow,
+plus comparator query strings, timeline filters, entry deep links and people/bookmark hash links.
 
 ## Deployment
 
@@ -174,6 +175,7 @@ scripts/
   export-external-links.ts # collects every external URL for the link checker
 tests/e2e/
   smoke.spec.ts          # desktop and mobile Playwright smoke tests
+  interactions.spec.ts   # filters, comparator query strings and deep links
 public/
   favicon.svg
   og.jpg                 # 1200×630 Open Graph card
@@ -187,6 +189,7 @@ SECURITY.md
 playwright.config.ts
 vercel.json              # static Vercel deployment configuration
 DESIGN.md                # visual system specification
+CHANGELOG.md             # release history
 ```
 
 To change release text, edit `src/data/releases.ts`; for a historical date, `src/data/events.ts`;
